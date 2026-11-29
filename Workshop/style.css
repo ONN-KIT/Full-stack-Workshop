@@ -421,6 +421,10 @@ p {
   font-size: 0.84rem;
 }
 
+.video-player {
+  position: relative;
+}
+
 .media-card video {
   width: 100%;
   max-height: 210px;
@@ -430,10 +434,95 @@ p {
   background: #e7ece8;
 }
 
-.media-card audio {
-  display: block;
+.media-card video:focus-visible {
+  outline: 3px solid #237566;
+  outline-offset: 3px;
+}
+
+.open-video-button {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 10px;
+  background: rgba(29, 44, 42, 0.82);
+  color: var(--white);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.open-video-button:hover,
+.open-video-button:focus-visible {
+  background: var(--green-dark);
+}
+
+.video-player:fullscreen {
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+
+.video-player:fullscreen video {
   width: 100%;
-  margin: 23px 0 68px;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.media-card audio {
+  display: none;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.audio-play-button,
+.audio-mute-button {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 13px;
+  background: var(--green);
+  color: var(--white);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.audio-play-button:hover,
+.audio-play-button:focus-visible,
+.audio-mute-button:hover,
+.audio-mute-button:focus-visible {
+  background: var(--green-dark);
+}
+
+.audio-volume-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.audio-volume {
+  width: 76px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.audio-time {
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .source-link {
@@ -664,10 +753,6 @@ p {
   .course-card > img,
   .course-card:last-child > img {
     height: 185px;
-  }
-
-  .media-card audio {
-    margin-bottom: 36px;
   }
 
   .library-panel {

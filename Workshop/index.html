@@ -12,7 +12,7 @@
     <div class="header-inner">
       <a class="brand" href="#home" aria-label="StudyNest home">
         <span class="brand-icon" aria-hidden="true">S</span>
-        <span>StudyNest</span>
+        <span>StudyLink</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#courses">Courses</a>
@@ -110,19 +110,23 @@
               <span class="media-label">WATCH · 5-SECOND STUDY BACKGROUND</span>
               <h3>Create a calm study moment</h3>
               <p>Use this gentle background while you review notes or take a short study break.</p>
-              <video autoplay muted loop playsinline preload="auto" poster="https://assets.mixkit.co/videos/4761/4761-thumb-360-0.jpg">
-                <source src="https://assets.mixkit.co/videos/4761/4761-720.mp4" type="video/mp4">
-                Your browser does not support the video element.
-              </video>
+              <div class="video-player">
+                <video class="study-video" controls autoplay muted loop playsinline preload="auto" aria-label="Study background video" poster="https://assets.mixkit.co/videos/4761/4761-thumb-360-0.jpg">
+                  <source src="https://assets.mixkit.co/videos/4761/4761-720.mp4" type="video/mp4">
+                  Your browser does not support the video element.
+                </video>
+                <button class="open-video-button" type="button" aria-label="Open video in fullscreen">Open video</button>
+              </div>
             </article>
             <article class="media-card audio-card">
-              <span class="media-label">LISTEN · AUDIO SAMPLE</span>
+              <span class="media-label">LISTEN · 5-SECOND MUSIC SAMPLE</span>
               <h3>Pause and listen</h3>
-              <p>Use this short sound sample as a mindful reset between study sessions.</p>
-              <audio controls preload="none">
-                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3" type="audio/mpeg">
+              <p>Use this short music sample as a mindful reset between study sessions.</p>
+              <audio class="study-audio" controls preload="metadata">
+                <source src="https://download.samplelib.com/mp3/sample-5s.mp3" type="audio/mpeg">
                 Your browser does not support the audio element.
               </audio>
+              <a class="card-link" href="https://download.samplelib.com/mp3/sample-5s.mp3">Open 5-second music audio</a>
             </article>
           </div>
         </section>
@@ -139,7 +143,7 @@
         <section class="sidebar-card about-card">
           <p class="eyebrow">ABOUT STUDYNEST</p>
           <h2>Learning, made a little lighter.</h2>
-          <p>StudyNest brings useful learning ideas together in one friendly place. Browse at your own pace and choose what helps you today.</p>
+          <p>StudyLink brings useful learning ideas together in one friendly place. Browse at your own pace and choose what helps you today.</p>
           <ul class="about-list">
             <li><span aria-hidden="true">✓</span> Clear and approachable guides</li>
             <li><span aria-hidden="true">✓</span> Short, flexible learning</li>
@@ -154,21 +158,11 @@
     <div class="footer-inner content-width">
       <a class="brand footer-brand" href="#home">
         <span class="brand-icon" aria-hidden="true">S</span>
-        <span>StudyNest</span>
+        <span>StudyLink</span>
       </a>
       <p>A friendly place to learn something new.</p>
       <a class="footer-top" href="#home">Back to top &uarr;</a>
     </div>
   </footer>
-  <script>
-    const studyVideo = document.querySelector('.media-card video');
-    if (studyVideo) {
-      studyVideo.addEventListener('timeupdate', () => {
-        if (studyVideo.currentTime >= 5) {
-          studyVideo.currentTime = 0;
-        }
-      });
-    }
-  </script>
 </body>
 </html>
